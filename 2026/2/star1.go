@@ -3,6 +3,7 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"strings"
 )
 
 //go:embed input.txt
@@ -21,15 +22,11 @@ func main() {
 		'v': 6,
 	}
 
-	f := input
+	f := strings.TrimSpace(sample)
 	var distance int
 
 	previousChar := 'r'
 	for _, c := range f {
-		if c == '\n' {
-			continue
-		}
-
 		previous := chars[previousChar]
 		current := chars[c]
 
