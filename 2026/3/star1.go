@@ -16,11 +16,6 @@ func rows(fileContent string) []string {
 	return strings.Split(fileContent, "\n")
 }
 
-/*
- * 52649 too high
- * 77 wrong
- */
-
 func main() {
 	input = strings.TrimSpace(input)
 	rows := rows(input)
@@ -38,21 +33,21 @@ func main() {
 			break
 		}
 
-		fmt.Println("-")
 		for ci, cell := range row {
-			if cell == '#' && ci == width || cell == '.' {
+			if (cell == '#' && ci == width) || cell == '.' {
 				continue
 			}
 
-			// find next tree in line
+			// find next tree in row
 			for nCI, nCell := range row[ci+1:] {
 				if nCell == '.' {
 					continue
 				}
 
-				gap := nCI + 1
+				oCI := ci + nCI + 1
+				gap := oCI - ci
 
-				if ri+gap < height+1 && rows[ri+gap][ci] == '#' && rows[ri+gap][nCI+1] == '#' {
+				if ri+gap < height+1 && rows[ri+gap][ci] == '#' && rows[ri+gap][oCI] == '#' {
 					squares++
 				}
 
